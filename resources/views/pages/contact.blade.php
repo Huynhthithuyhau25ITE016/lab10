@@ -1,5 +1,7 @@
 
-@extends('layout')
+@extends('layouts.layout')
+
+@section('title', 'Liên hệ')
 
 @section('content')
 

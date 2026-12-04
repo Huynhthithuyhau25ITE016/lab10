@@ -1,8 +1,20 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
 
-Route::get('/', [HomeController::class, 'index']);
+Route::get('/', function () {
+    return view('pages.home');
+});
 
-Route::get('/trang-chu', [HomeController::class, 'index']);
+Route::get('/product', function () {
+    return view('pages.product');
+});
+
+Route::get('/news', function () {
+    return view('pages.news');
+});
+
+Route::get('/contact', function () {
+    return view('pages.contact');
+});
