@@ -23,21 +23,28 @@
 </div>
 
 
-    <!-- Brands -->
-    <div class="brands_products">
-        <h2>Brands</h2>
-        <div class="brands-name">
-            <ul class="nav nav-pills nav-stacked">
-                <li><a href="#"> <span class="pull-right">(50)</span>Acne</a></li>
-                <li><a href="#"> <span class="pull-right">(56)</span>Grüne Erde</a></li>
-                <li><a href="#"> <span class="pull-right">(27)</span>Albiro</a></li>
-                <li><a href="#"> <span class="pull-right">(32)</span>Ronhill</a></li>
-                <li><a href="#"> <span class="pull-right">(5)</span>Oddmolly</a></li>
-                <li><a href="#"> <span class="pull-right">(9)</span>Boudestijn</a></li>
-                <li><a href="#"> <span class="pull-right">(4)</span>Rösch creative culture</a></li>
-            </ul>
-        </div>
+    
+<div class="brands_products">
+    <h2>Thương hiệu sản phẩm</h2>
+
+    <div class="brands-name">
+        <ul class="nav nav-pills nav-stacked">
+
+            @foreach($brand as $key => $brand_item)
+
+                <li>
+                    <a href="{{ URL::to('/thuong-hieu-san-pham/'.$brand_item->brand_slug) }}">
+                        <span class="pull-right">(50)</span>
+                        {{ $brand_item->brand_name }}
+                    </a>
+                </li>
+
+            @endforeach
+
+        </ul>
     </div>
+</div>
+
 
     <!-- Price Range -->
     <div class="price-range">

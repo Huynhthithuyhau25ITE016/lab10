@@ -15,7 +15,13 @@ class HomeController extends Controller
         ->where('category_status', '1')
         ->orderBy('category_id', 'desc')
         ->get();
+    $brand_product = DB::table('tbl_brand')
+    ->where('brand_status', '1')
+    ->orderby('brand_id', 'desc')
+    ->get();
 
-    return view('pages.home')->with('category', $cate_product);
+    return view('pages.home')
+    ->with('category', $cate_product)
+    ->with('brand', $brand_product);
 }
 }
