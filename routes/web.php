@@ -18,4 +18,7 @@ Route::get('/news', function () {
 Route::get('/contact', function () {
     return view('pages.contact');
 });
-Route::get('/admin', 'App\Http\Controllers\AdminController@index');
+
+Route::get('/admin', [App\Http\Controllers\AdminController::class, 'index']);
+
+Route::get('/dashboard', [App\Http\Controllers\AdminController::class, 'show_dashboard']);
