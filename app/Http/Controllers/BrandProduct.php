@@ -102,4 +102,75 @@ class BrandProduct extends Controller
 
         return Redirect::to('/all-brand-product');
     }
+
+    // Mở trang sửa thương hiệu
+    public function edit_brand_product($brand_product_id)
+    {
+        if ($redirect = $this->AuthLogin()) {
+            return $redirect;
+        }
+
+        $edit_brand_product = Brand::where(
+            'brand_id',
+            $brand_product_id
+        )->get();
+
+        return view('admin.edit_brand_product')
+            ->with('edit_brand_product', $edit_brand_product);
+    }
+
+    // Cập nhật thương hiệu
+    public function update_brand_product(Request $request, $brand_product_id)
+    {
+        if ($redirect = $this->AuthLogin()) {
+            return $redirect;
+        }
+
+        $request->validate([
+            'brand_product_name' => 'required|string|max:255',
+            'brand_product_slug' => 'required|string|max:255',
+            'brand_product_desc' => 'required|string',
+            'brand_product_status' => 'required|in:0,1',
+        ]);
+
+        $brand = Brand::find($brand_product_id);
+
+        if (!$brand) {
+            return Redirect::to('/all-brand-product');
+        }
+
+        $brand->brand_name = $request->brand_product_name;
+        $brand->brand_slug = $request->brand_product_slug;
+        $brand->brand_desc = $request->brand_product_desc;
+        $brand->brand_status = $request->brand_product_status;
+
+        $brand->save();
+
+        Session::put('message', 'Cập nhật thương hiệu sản phẩm thành công');
+
+        return Redirect::to('/all-brand-product');
+    }
+
+    // Xóa thương hiệu
+    public function delete_brand_product($brand_product_id)
+    {
+        if ($redirect = $this->AuthLogin()) {
+            return $redirect;
+        }
+
+        $brand = Brand::find($brand_product_id);
+
+        if (!$brand) {
+            return Redirect::to('/all-brand-product');
+        }
+
+        $brand->delete();
+
+        Session::put('message', 'Xóa thương hiệu sản phẩm thành công');
+
+        return Redirect::to('/all-brand-product');
+    }
+
+
+
 }
