@@ -99,6 +99,24 @@ src="{{ asset('backend/images/2.png') }}">
                         <span>Dashboard</span>
                     </a>
                 </li>
+                <li class="sub-menu">
+    <a href="javascript:;">
+        <i class="fa fa-book"></i>
+        <span>Danh mục sản phẩm</span>
+    </a>
+    <ul class="sub">
+        <li>
+            <a href="{{ URL::to('/add-category-product') }}">
+                Thêm danh mục
+            </a>
+        </li>
+        <li>
+            <a href="{{ URL::to('/all-category-product') }}">
+                Liệt kê danh mục
+            </a>
+        </li>
+    </ul>
+</li>
                 
                 <li class="sub-menu">
                     <a href="javascript:;">

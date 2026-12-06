@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CategoryProduct;
 
 Route::get('/', function () {
     return view('pages.home');
@@ -25,3 +26,24 @@ Route::get('/dashboard', [AdminController::class, 'show_dashboard']);
 
 Route::post('/admin-dashboard', [AdminController::class, 'dashboard']);
 Route::get('/logout', [AdminController::class, 'logout']);
+// Category Product
+Route::get('/add-category-product', [CategoryProduct::class, 'add_category_product']);
+
+Route::get('/all-category-product', [CategoryProduct::class, 'all_category_product']);
+
+Route::post('/save-category-product', [CategoryProduct::class, 'save_category_product']);
+
+// Bật danh mục
+Route::get('/active-category-product/{category_id}', [CategoryProduct::class, 'active_category_product']);
+
+// Ẩn danh mục
+Route::get('/unactive-category-product/{category_id}', [CategoryProduct::class, 'unactive_category_product']);
+
+// Mở trang sửa danh mục
+Route::get('/edit-category-product/{category_id}', [CategoryProduct::class, 'edit_category_product']);
+
+// Cập nhật danh mục
+Route::post('/update-category-product/{category_id}', [CategoryProduct::class, 'update_category_product']);
+
+// Xóa danh mục
+Route::get('/delete-category-product/{category_id}', [CategoryProduct::class, 'delete_category_product']);
