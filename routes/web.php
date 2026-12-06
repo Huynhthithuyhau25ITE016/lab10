@@ -1,7 +1,7 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
 
 Route::get('/', function () {
     return view('pages.home');
@@ -19,6 +19,9 @@ Route::get('/contact', function () {
     return view('pages.contact');
 });
 
-Route::get('/admin', [App\Http\Controllers\AdminController::class, 'index']);
+Route::get('/admin', [AdminController::class, 'index']);
 
-Route::get('/dashboard', [App\Http\Controllers\AdminController::class, 'show_dashboard']);
+Route::get('/dashboard', [AdminController::class, 'show_dashboard']);
+
+Route::post('/admin-dashboard', [AdminController::class, 'dashboard']);
+Route::get('/logout', [AdminController::class, 'logout']);

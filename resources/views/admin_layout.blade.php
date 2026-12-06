@@ -36,9 +36,9 @@ Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, Sony
 <link rel="stylesheet" href="{{ asset('backend/css/monthly.css') }}">
 <!-- //calendar -->
 <!-- //font-awesome icons -->
-<script src="js/jquery2.0.3.min.js"></script>
-<script src="js/raphael-min.js"></script>
-<script src="js/morris.js"></script>
+<script src="{{ asset('backend/js/jquery2.0.3.min.js') }}"></script>
+<script src="{{ asset('backend/js/raphael-min.js') }}"></script>
+<script src="{{ asset('backend/js/morris.js') }}"></script>
 </head>
 <body>
 <section id="container">
@@ -67,13 +67,17 @@ Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, Sony
                 <img alt=""
 src="{{ asset('backend/images/2.png') }}">
 
-<span class="username">Admin</span>
+<span class="username">{{ Session::get('admin_name') }}</span>
                 <b class="caret"></b>
             </a>
             <ul class="dropdown-menu extended logout">
                 <li><a href="#"><i class=" fa fa-suitcase"></i>Profile</a></li>
                 <li><a href="#"><i class="fa fa-cog"></i> Settings</a></li>
-                <li><a href="login.html"><i class="fa fa-key"></i> Log Out</a></li>
+                <li>
+    <a href="{{ URL::to('/logout') }}">
+        <i class="fa fa-key"></i> Đăng xuất
+    </a>
+</li>
             </ul>
         </li>
         <!-- user login dropdown end -->
@@ -186,8 +190,7 @@ src="{{ asset('backend/images/2.png') }}">
     </div>
 </aside>
 <!--sidebar end-->
-</aside>
-<!--sidebar end-->
+
 
 <!--main content start-->
 <section id="main-content">
@@ -211,13 +214,19 @@ src="{{ asset('backend/images/2.png') }}">
 </section>
 <!--main content end-->
 </section>
-<script src="js/bootstrap.js"></script>
-<script src="js/jquery.dcjqaccordion.2.7.js"></script>
-<script src="js/scripts.js"></script>
-<script src="js/jquery.slimscroll.js"></script>
-<script src="js/jquery.nicescroll.js"></script>
-<!--[if lte IE 8]><script language="javascript" type="text/javascript" src="js/flot-chart/excanvas.min.js"></script><![endif]-->
-<script src="js/jquery.scrollTo.js"></script>
+
+<script src="{{ asset('backend/js/bootstrap.js') }}"></script>
+<script src="{{ asset('backend/js/jquery.dcjqaccordion.2.7.js') }}"></script>
+<script src="{{ asset('backend/js/scripts.js') }}"></script>
+<script src="{{ asset('backend/js/jquery.slimscroll.js') }}"></script>
+<script src="{{ asset('backend/js/jquery.nicescroll.js') }}"></script>
+
+<!--[if lte IE 8]>
+<script language="javascript" type="text/javascript" src="{{ asset('backend/js/flot-chart/excanvas.min.js') }}"></script>
+<![endif]-->
+
+<script src="{{ asset('backend/js/jquery.scrollTo.js') }}"></script>
+
 <!-- morris JavaScript -->	
 <script>
 	$(document).ready(function() {

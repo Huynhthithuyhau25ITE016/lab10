@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Redirect;
 
 class AdminController extends Controller
 {
@@ -15,4 +19,41 @@ class AdminController extends Controller
     {
         return view('admin.dashboard');
     }
+
+public function dashboard(Request $request)
+{
+    // 1. Nhận email từ form
+    $admin_email = $request->admin_email;
+
+    // 2. Nhận mật khẩu từ form
+    $admin_password = md5($request->admin_password);
+
+    // 3. Kiểm tra email và mật khẩu trong database
+    $result = DB::table('tbl_admin')
+        ->where('admin_email', $admin_email)
+        ->where('admin_password', $admin_password)
+        ->first();
+
+    // 4. Nếu tìm thấy tài khoản
+    if ($result) {
+
+        Session::put('admin_name', $result->admin_name);
+        Session::put('admin_id', $result->id);
+
+        return Redirect::to('/dashboard');
+    }
+
+    // 5. Nếu tài khoản không đúng
+    Session::put('message', 'Email hoặc mật khẩu không chính xác');
+
+    return Redirect::to('/admin');
+}
+public function logout()
+{
+    Session::put('admin_name', null);
+    Session::put('admin_id', null);
+
+    return Redirect::to('/admin');
+}
+
 }

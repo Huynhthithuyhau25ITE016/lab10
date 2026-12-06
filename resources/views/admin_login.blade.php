@@ -43,14 +43,20 @@ Author: W3layout
     <div class="w3layouts-main">
 
         <h2>Đăng nhập quản trị</h2>
+        @if(session('message'))
+    <span class="text-alert">
+        {{ session('message') }}
+    </span>
+@endif
 
-        <form action="#" method="post">
-            <input type="email" class="ggg" name="Email"
-                   placeholder="NHẬP EMAIL" required>
+        <form action="{{ URL::to('/admin-dashboard') }}" method="post">
+    @csrf
 
-            <input type="password" class="ggg" name="Password"
-                   placeholder="NHẬP MẬT KHẨU" required>
+    <input type="email" class="ggg" name="admin_email"
+           placeholder="NHẬP EMAIL" required>
 
+    <input type="password" class="ggg" name="admin_password"
+           placeholder="NHẬP MẬT KHẨU" required>
             <span>
                 <input type="checkbox">
                 Ghi nhớ đăng nhập
