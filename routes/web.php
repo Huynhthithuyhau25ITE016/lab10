@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CategoryProduct;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\BrandProduct;
 
 Route::get('/', [HomeController::class, 'index']);
 
@@ -46,3 +47,14 @@ Route::post('/update-category-product/{category_id}', [CategoryProduct::class, '
 
 // Xóa danh mục
 Route::get('/delete-category-product/{category_id}', [CategoryProduct::class, 'delete_category_product']);
+
+// Brand Product
+Route::get('/add-brand-product', [BrandProduct::class, 'add_brand_product']);
+
+Route::get('/all-brand-product', [BrandProduct::class, 'all_brand_product']);
+
+Route::post('/save-brand-product', [BrandProduct::class, 'save_brand_product']);
+
+Route::get('/unactive-brand-product/{brand_product_id}', [BrandProduct::class, 'unactive_brand_product']);
+
+Route::get('/active-brand-product/{brand_product_id}', [BrandProduct::class, 'active_brand_product']);
