@@ -18,3 +18,4 @@ Route::get('/news', function () {
 Route::get('/contact', function () {
     return view('pages.contact');
 });
+Route::get('/admin', 'App\Http\Controllers\AdminController@index');
